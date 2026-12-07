@@ -52,38 +52,173 @@ import imgElec from "@/assets/burchi/choix-panne-electrique.webp.asset.json";
 import imgFroid from "@/assets/burchi/choix-panne-froid-chaud.webp.asset.json";
 import imgAutre from "@/assets/burchi/choix-autre-panne.webp.asset.json";
 
-type Option<T extends string> = { value: T; label: string; hint?: string; image: string };
+type Option<T extends string> = {
+  value: T;
+  label: string;
+  hint?: string;
+  image: string;
+  details?: string[];
+  highlights?: string[];
+  power?: string;
+};
 
 const PRESTATIONS: Option<Prestation>[] = [
-  { value: "Installation", label: "Installation", hint: "Nouvelle climatisation", image: imgInstallation.url },
-  { value: "Entretien", label: "Entretien", hint: "Nettoyage de vos unités", image: imgEntretien.url },
-  { value: "Depannage", label: "Dépannage", hint: "Panne ou dysfonctionnement", image: imgDepannage.url },
+  {
+    value: "Installation",
+    label: "Installation",
+    hint: "Nouvelle climatisation",
+    image: imgInstallation.url,
+    details: [
+      "Étude et conseil (puissance, emplacement, type de clim)",
+      "Pose complète (unités intérieure et extérieure, raccordements)",
+      "Mise en service et tests de fonctionnement",
+    ],
+    highlights: ["Pour particuliers et professionnels", "Installation soignée et conforme"],
+  },
+  {
+    value: "Entretien",
+    label: "Entretien",
+    hint: "Nettoyage de vos unités",
+    image: imgEntretien.url,
+    details: [
+      "Nettoyage des filtres et de l'unité intérieure",
+      "Vérification des performances et du bon fonctionnement",
+      "Contrôle de l'unité extérieure (dépoussiérage, échangeur, etc.)",
+    ],
+    highlights: ["Entretien régulier (1 à 3 fois/an)", "Air plus sain et meilleure durée de vie"],
+  },
+  {
+    value: "Depannage",
+    label: "Dépannage",
+    hint: "Panne ou dysfonctionnement",
+    image: imgDepannage.url,
+    details: [
+      "Diagnostic de la panne (électrique, manque de froid/chaud, bruit, fuite, code erreur...)",
+      "Réparation ou remplacement des pièces défectueuses",
+      "Tests et remise en service",
+    ],
+    highlights: ["Intervention rapide", "Retour à un fonctionnement optimal"],
+  },
 ];
 const TYPES_INSTALLATION: Option<TypeInstallation>[] = [
-  { value: "Monosplit", label: "Monosplit", hint: "1 pièce", image: imgMono.url },
-  { value: "Multisplit", label: "Multisplit", hint: "2 à 5 pièces", image: imgMulti.url },
-  { value: "Gainable", label: "Gainable", hint: "Toute la maison", image: imgGainable.url },
+  {
+    value: "Monosplit",
+    label: "Monosplit",
+    hint: "1 pièce",
+    image: imgMono.url,
+    details: ["1 unité intérieure pour 1 pièce", "Idéal pour une pièce"],
+  },
+  {
+    value: "Multisplit",
+    label: "Multisplit",
+    hint: "2 à 5 pièces",
+    image: imgMulti.url,
+    details: ["2 à 5 unités intérieures (plusieurs pièces)", "Idéal pour plusieurs pièces (logement complet)"],
+  },
+  {
+    value: "Gainable",
+    label: "Gainable",
+    hint: "Toute la maison",
+    image: imgGainable.url,
+    details: ["Unité dans les combles ou un faux plafond", "Diffusion discrète et homogène dans toute la maison"],
+  },
 ];
 const SURFACES: Option<SurfaceMono>[] = [
-  { value: "Moins de 20 m2", label: "Moins de 20 m²", image: imgS20.url },
-  { value: "De 20 à 40 m2", label: "20 à 40 m²", image: imgS40.url },
-  { value: "De 40 à 60 m2", label: "40 à 60 m²", image: imgS60.url },
-  { value: "Plus de 60 m2", label: "Plus de 60 m²", image: imgSPlus60.url },
+  { value: "Moins de 20 m2", label: "Moins de 20 m²", image: imgS20.url, power: "≈ 1,5 – 2,5 kW" },
+  { value: "De 20 à 40 m2", label: "20 à 40 m²", image: imgS40.url, power: "≈ 2,5 – 3,5 kW" },
+  { value: "De 40 à 60 m2", label: "40 à 60 m²", image: imgS60.url, power: "≈ 3,5 – 5,0 kW" },
+  { value: "Plus de 60 m2", label: "Plus de 60 m²", image: imgSPlus60.url, power: "≥ 5,0 kW" },
 ];
+const MULTISPLIT_DETAIL = "Idéal pour plusieurs pièces (logement complet)";
 const MULTIS: Option<NbMulti>[] = [
-  { value: "Bi-split (2 unités)", label: "Bi-split", hint: "2 unités", image: imgBi.url },
-  { value: "Tri-split (3 unités)", label: "Tri-split", hint: "3 unités", image: imgTri.url },
-  { value: "Quadri-split (4 unités)", label: "Quadri-split", hint: "4 unités", image: imgQuadri.url },
-  { value: "Quintuple-split (5 unités)", label: "Quintuple-split", hint: "5 unités", image: imgQuint.url },
+  {
+    value: "Bi-split (2 unités)",
+    label: "Bi-split",
+    hint: "2 unités intérieures",
+    image: imgBi.url,
+    details: [MULTISPLIT_DETAIL],
+  },
+  {
+    value: "Tri-split (3 unités)",
+    label: "Tri-split",
+    hint: "3 unités intérieures",
+    image: imgTri.url,
+    details: [MULTISPLIT_DETAIL],
+  },
+  {
+    value: "Quadri-split (4 unités)",
+    label: "Quadri-split",
+    hint: "4 unités intérieures",
+    image: imgQuadri.url,
+    details: [MULTISPLIT_DETAIL],
+  },
+  {
+    value: "Quintuple-split (5 unités)",
+    label: "Quintuple-split",
+    hint: "5 unités intérieures",
+    image: imgQuint.url,
+    details: [MULTISPLIT_DETAIL],
+  },
 ];
 const ENTRETIENS: Option<TypeEntretien>[] = [
-  { value: "Nettoyage simple", label: "Nettoyage simple", hint: "Courant, 15 à 30 min", image: imgSimple.url },
-  { value: "Nettoyage complet", label: "Nettoyage complet", hint: "Approfondi, 45 min à 1 h 30", image: imgComplet.url },
+  {
+    value: "Nettoyage simple",
+    label: "Nettoyage simple",
+    image: imgSimple.url,
+    details: [
+      "Retrait et nettoyage des filtres",
+      "Dépoussiérage de l'unité intérieure",
+      "Vérification de l'état général",
+    ],
+    highlights: ["Entretien rapide (≈ 15 à 30 min)", "À faire régulièrement (1 à 3 fois/an)"],
+  },
+  {
+    value: "Nettoyage complet",
+    label: "Nettoyage complet",
+    image: imgComplet.url,
+    details: [
+      "Nettoyage de la turbine (ventilateur)",
+      "Nettoyage du bac à condensats et de l'évacuation",
+      "Désinfection complète de l'unité intérieure",
+      "Nettoyage des filtres et de la façade",
+    ],
+    highlights: ["Entretien complet (≈ 45 min à 1 h 30)", "Recommandé (1 fois/an)"],
+  },
 ];
 const PANNES: Option<TypePanne>[] = [
-  { value: "Panne électrique", label: "Panne électrique", hint: "Ne s'allume pas, arrêt soudain", image: imgElec.url },
-  { value: "Manque de froid ou de chaud", label: "Manque de froid ou de chaud", hint: "Performance insuffisante", image: imgFroid.url },
-  { value: "Autre panne", label: "Autre panne", hint: "Bruit, fuite, odeur, code erreur…", image: imgAutre.url },
+  {
+    value: "Panne électrique",
+    label: "Panne électrique",
+    hint: "Ne s'allume pas, arrêt soudain",
+    image: imgElec.url,
+    details: [
+      "Contrôle de l'alimentation",
+      "Vérification des connexions et cartes électroniques",
+      "Remise en service",
+    ],
+  },
+  {
+    value: "Manque de froid ou de chaud",
+    label: "Manque de froid ou de chaud",
+    hint: "Performance insuffisante",
+    image: imgFroid.url,
+    details: [
+      "Contrôle de la charge de fluide frigorigène",
+      "Recherche et réparation de fuite (si besoin)",
+      "Vérification du bon fonctionnement",
+    ],
+  },
+  {
+    value: "Autre panne",
+    label: "Autre panne",
+    hint: "Bruit, fuite, odeur, code erreur…",
+    image: imgAutre.url,
+    details: [
+      "Diagnostic de l'anomalie (bruit, fuite, odeur, code erreur)",
+      "Réparation ou remplacement des pièces défectueuses",
+      "Tests et remise en service",
+    ],
+  },
 ];
 
 const STEP_LABELS = ["Prestation", "Type", "Détails", "Coordonnées"];
@@ -226,6 +361,7 @@ export function EstimateForm({ pricing }: { pricing: EstimatePricing }) {
                   options={PRESTATIONS}
                   value={answers.prestation}
                   cols={3}
+                  layout="detailed"
                   onZoom={setZoom}
                   onSelect={(v) => {
                     setAnswers((a) => selectPrestation(a, v));
@@ -241,6 +377,7 @@ export function EstimateForm({ pricing }: { pricing: EstimatePricing }) {
                   options={TYPES_INSTALLATION}
                   value={answers.typeInstallation}
                   cols={3}
+                  layout="detailed"
                   onZoom={setZoom}
                   onSelect={(v) => {
                     setAnswers((a) => selectTypeInstallation(a, v));
@@ -255,6 +392,7 @@ export function EstimateForm({ pricing }: { pricing: EstimatePricing }) {
                   options={ENTRETIENS}
                   value={answers.typeEntretien}
                   cols={2}
+                  layout="detailed"
                   onZoom={setZoom}
                   onSelect={(v) => {
                     setAnswers((a) => ({ ...a, typeEntretien: v }));
@@ -269,6 +407,7 @@ export function EstimateForm({ pricing }: { pricing: EstimatePricing }) {
                   options={PANNES}
                   value={answers.typePanne}
                   cols={3}
+                  layout="detailed"
                   onZoom={setZoom}
                   onSelect={(v) => {
                     setAnswers((a) => ({ ...a, typePanne: v }));
@@ -315,17 +454,17 @@ export function EstimateForm({ pricing }: { pricing: EstimatePricing }) {
                 nextHint={!detailComplete ? "Ajoutez au moins une pièce" : undefined}
               >
                 <div className="grid gap-3 sm:grid-cols-3">
-                  <Counter label="Moins de 20 m²" image={imgP20.url} value={answers.gainable20} min={0} onChange={(d) => setCounter("gainable20", d)} onZoom={setZoom} />
-                  <Counter label="Entre 20 et 60 m²" image={imgP2060.url} value={answers.gainable20to60} min={0} onChange={(d) => setCounter("gainable20to60", d)} onZoom={setZoom} />
-                  <Counter label="Plus de 60 m²" image={imgPPlus60.url} value={answers.gainablePlus60} min={0} onChange={(d) => setCounter("gainablePlus60", d)} onZoom={setZoom} />
+                  <Counter label="Moins de 20 m²" hint="1 seule bouche de gainable" image={imgP20.url} value={answers.gainable20} min={0} onChange={(d) => setCounter("gainable20", d)} onZoom={setZoom} />
+                  <Counter label="Entre 20 et 60 m²" hint="2 à 3 bouches de gainable" image={imgP2060.url} value={answers.gainable20to60} min={0} onChange={(d) => setCounter("gainable20to60", d)} onZoom={setZoom} />
+                  <Counter label="Plus de 60 m²" hint="3 bouches de gainable ou plus" image={imgPPlus60.url} value={answers.gainablePlus60} min={0} onChange={(d) => setCounter("gainablePlus60", d)} onZoom={setZoom} />
                 </div>
               </Question>
             )}
             {step === 2 && answers.prestation === "Entretien" && (
               <Question title="Combien d'unités souhaitez-vous entretenir ?" onBack={() => goTo(1)} onNext={() => goTo(3)}>
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <Counter label="Unités intérieures" hint="Le climatiseur mural" image={imgInt.url} value={answers.nbInterieures} min={1} onChange={(d) => setCounter("nbInterieures", d)} onZoom={setZoom} />
-                  <Counter label="Unités extérieures" hint="Le groupe à l'extérieur" image={imgExt.url} value={answers.nbExterieures} min={1} onChange={(d) => setCounter("nbExterieures", d)} onZoom={setZoom} />
+                  <Counter label="Unités intérieures" hint="Le climatiseur mural (dans le logement)" image={imgInt.url} value={answers.nbInterieures} min={1} onChange={(d) => setCounter("nbInterieures", d)} onZoom={setZoom} />
+                  <Counter label="Unités extérieures" hint="Le groupe extérieur (à l'extérieur)" image={imgExt.url} value={answers.nbExterieures} min={1} onChange={(d) => setCounter("nbExterieures", d)} onZoom={setZoom} />
                 </div>
               </Question>
             )}
@@ -436,12 +575,14 @@ function OptionGrid<T extends string>({
   value,
   onSelect,
   cols,
+  layout = "default",
   onZoom,
 }: {
   options: Option<T>[];
   value?: T | undefined;
   onSelect: (v: T) => void;
   cols: 2 | 3 | 4;
+  layout?: "default" | "detailed";
   onZoom: (z: { src: string; label: string }) => void;
 }) {
   return (
@@ -449,8 +590,8 @@ function OptionGrid<T extends string>({
       role="radiogroup"
       className={cn(
         "grid gap-2 sm:gap-3",
-        cols === 2 && "grid-cols-2",
-        cols === 3 && "grid-cols-3",
+        cols === 2 && (layout === "detailed" ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-2"),
+        cols === 3 && (layout === "detailed" ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-3"),
         cols === 4 && "grid-cols-2 sm:grid-cols-4",
       )}
     >
@@ -470,28 +611,57 @@ function OptionGrid<T extends string>({
                   : "border-border hover:-translate-y-0.5 hover:border-ice hover:shadow-soft",
               )}
             >
-              <span className="block h-20 overflow-hidden bg-ice-soft sm:h-32">
+              <span className="flex h-28 items-center justify-center overflow-hidden bg-ice-soft px-3 sm:h-36">
                 <img
                   src={o.image}
                   alt=""
                   loading="lazy"
-                  className="h-full w-full object-cover object-[50%_30%] transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
                 />
               </span>
-              <span className="flex flex-1 items-start justify-between gap-2 p-2.5 sm:p-3">
-                <span>
-                  <span className="block text-xs leading-tight font-bold text-foreground sm:text-base">{o.label}</span>
-                  {o.hint && <span className="mt-0.5 hidden text-xs text-muted-foreground sm:block">{o.hint}</span>}
+              <span className="flex flex-1 flex-col items-stretch gap-3 p-3 text-left sm:p-4">
+                <span className="flex items-start justify-between gap-2">
+                  <span>
+                    <span className="block text-sm leading-tight font-bold text-foreground sm:text-base">{o.label}</span>
+                    {o.hint && <span className="mt-0.5 block text-xs text-muted-foreground">{o.hint}</span>}
+                  </span>
+                  <span
+                    className={cn(
+                      "mt-0.5 hidden size-5 shrink-0 place-items-center rounded-full border-2 transition-colors sm:grid",
+                      selected ? "border-primary bg-primary text-primary-foreground" : "border-input",
+                    )}
+                    aria-hidden
+                  >
+                    {selected && <Check className="size-3" strokeWidth={3} />}
+                  </span>
                 </span>
-                <span
-                  className={cn(
-                    "mt-0.5 hidden size-5 shrink-0 place-items-center sm:grid rounded-full border-2 transition-colors",
-                    selected ? "border-primary bg-primary text-primary-foreground" : "border-input",
-                  )}
-                  aria-hidden
-                >
-                  {selected && <Check className="size-3" strokeWidth={3} />}
-                </span>
+                {o.details && (
+                  <span className="flex flex-col gap-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                    {o.details.map((detail) => (
+                      <span key={detail} className="flex items-start gap-2">
+                        <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
+                        <span>{detail}</span>
+                      </span>
+                    ))}
+                  </span>
+                )}
+                {o.highlights && (
+                  <span className="mt-auto flex flex-wrap gap-1.5 border-t border-border pt-3">
+                    {o.highlights.map((highlight) => (
+                      <span
+                        key={highlight}
+                        className="rounded-full bg-secondary px-2.5 py-1 text-[0.7rem] leading-snug font-semibold text-secondary-foreground"
+                      >
+                        {highlight}
+                      </span>
+                    ))}
+                  </span>
+                )}
+                {o.power && (
+                  <span className="mt-auto rounded-xl bg-secondary px-3 py-2 text-center text-sm font-bold text-secondary-foreground">
+                    Puissance indicative : {o.power}
+                  </span>
+                )}
               </span>
             </button>
             <button
